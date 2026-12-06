@@ -47,13 +47,33 @@ def demo_mode() -> bool:
     return os.getenv("DEMO_MODE") == "1"
 
 
+# R1–R8: SDS-06 araştırma raporu §2'deki özgün gereksinim metinleri (22.10.2026).
+COURSE_REQUIREMENTS = {
+    "R1": ("Test planı oluşturma, sürümleme ve onay",
+           "Create, version and approve test plans containing scope, items, approach, schedule, responsibilities and risks."),
+    "R2": ("Test vakası / suite yazımı ve koşumda yürütme",
+           "Author test cases and suites with steps, expected results, priority and requirement links; execute them in test runs and record results."),
+    "R3": ("IEEE 829 test planı ve test özet raporu üretimi",
+           "Generate a test plan and a test summary report as PDF/HTML following the IEEE 829 outline."),
+    "R4": ("Defect yaşam döngüsü (Open → In Progress → Resolved → Closed, Reopen)",
+           "Manage defects through Open, In Progress, Resolved, Closed (plus Reopen) with enforced transitions, roles and an audit trail."),
+    "R5": ("Test kapsamı ve başarı metrikleri (sürüm / sprint bazında)",
+           "Display test coverage and success metrics (pass rate, requirement coverage, defect trends, code coverage) per release and per sprint."),
+    "R6": ("CI'dan otomatik test sonucu içe aktarma",
+           "Import automated test results from CI pipelines and link them to test cases."),
+    "R7": ("Sürüm yönetimi ve çıkış kriterleri",
+           "Manage releases: define a release, check exit criteria (open critical defects, pass rate threshold) and record the release decision."),
+    "R8": ("Rol tabanlı erişim ve değişiklik geçmişi",
+           "Role-based access control and full history of changes to plans, cases, runs and defects."),
+}
+
+
 def seed_demo(db: Session) -> None:
     project = Project(name="SDS-06", description="")
     db.add(project)
     db.flush()
-    requirements = {f"R{n}": Requirement(id=f"R{n}", project_id=project.id,
-                                         title=f"Gereksinim R{n}", description="")
-                    for n in range(1, 9)}
+    requirements = {key: Requirement(id=key, project_id=project.id, title=title, description=text)
+                    for key, (title, text) in COURSE_REQUIREMENTS.items()}
     db.add_all(requirements.values())
     db.add_all(TestCase(id=key, title=title, requirement=req, status=status,
                         requirements=[requirements[req]]) for key, title, req, status in DEMO_CASES)

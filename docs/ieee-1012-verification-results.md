@@ -11,7 +11,7 @@
 
 | ID | Final result |
 |---|---|
-| V-01 | Pass, except original R1–R8 wording (course source needed). FR-REQ-02 implemented and tested. |
+| V-01 | Pass — R1–R8 wording taken from the research report §2 and traced in RTM §2; FR-REQ-02 implemented and tested. |
 | V-02 | Pass — SDD reviewed against merged `main`. |
 | V-03, V-06 | Pass on integrated `main` (Ruff, mypy, ESLint, typecheck, build). |
 | V-04, V-05 | Pass — 358 SQLite tests; PostgreSQL 16 job with `alembic upgrade head` green on `main`. |

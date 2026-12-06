@@ -232,7 +232,7 @@ The default backend tests use a disposable SQLite database. PostgreSQL-specific 
 - Sprint entity/metrics filter is in PR #34 (PLN-28).
 - Release automation is in PR #40 (PLN-36); no v1.0.0 release is claimed here.
 - Clean-machine installation time, the 200-requirement/1,000-case p95 target, and full target-container PDF rendering still require recorded evidence.
-- R1–R8 original wording requires confirmation from the approved course/project source.
+- R1–R8 original wording is listed in `docs/srs.md` §3.7 (from the research report §2).
 
 ## 11. Related documents
 

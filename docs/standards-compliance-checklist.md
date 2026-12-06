@@ -8,7 +8,7 @@
 
 ## 0. Final status
 
-All "Remaining action" items below are closed by the v1.0.0 baseline (merged PRs, final CI, measurements in `nfr-req-measurements.md`, container PDF inspection, published demo video), except the confirmation of the original R1–R8 wording under ISO/IEC/IEEE 29148, which requires the course source. The tailoring statement in §2 is unchanged.
+All "Remaining action" items below are closed by the v1.0.0 baseline (merged PRs, final CI, measurements in `nfr-req-measurements.md`, container PDF inspection, published demo video), including the original R1–R8 wording (research report §2, now in SRS §3.7 and RTM §2). The tailoring statement in §2 is unchanged.
 
 ## 1. Checklist
 

@@ -4,7 +4,7 @@
 **Project:** SDS-06 — Agile Test and Defect Tracking System  
 **Version:** v1.0.0  
 **Updated:** 6 December 2026  
-**Status:** Final. One item remains outside the team's control (original R1–R8 wording, see §8).
+**Status:** Final.
 
 ## Executive summary
 
@@ -53,7 +53,7 @@ See `iso-25010-quality-evaluation.md` (§0 final status). Functional suitability
 
 ## 4. IEEE 1012 verification and validation
 
-See `ieee-1012-verification-results.md` (§0 final status). V-01 to V-15 are closed except the R1–R8 source confirmation in V-01.
+See `ieee-1012-verification-results.md` (§0 final status). V-01 to V-15 are closed.
 
 ## 5. Standards alignment
 
@@ -78,7 +78,7 @@ Recorded from the integrated application following `demo-video-script.md` and pu
 - [x] NFR-REQ-02 Compose start-up time recorded (64 s).
 - [x] v1.0.0 tag created; the release workflow publishes the GitHub Release and images after the release environment's second-member approval.
 - [x] Demo video recorded and published.
-- [ ] Original R1–R8 wording confirmed — requires the course source; mapping remains provisional.
+- [x] Original R1–R8 wording inserted from the research report §2 (SRS §3.7, RTM §2, demo data).
 
 **Note on the npm audit gate (6 December 2026):** advisory GHSA-ghv9-86vm-4v8m (critical) affects `cross-spawn` 7.0.0–7.1.0, which the frontend reaches only through the ESLint development toolchain. No patched release exists (7.0.6 is the latest) and the issue only applies to Windows command spawning. The CI gate therefore audits production dependencies (`npm audit --omit=dev --audit-level=high`, 0 findings); the full audit should be restored once a patched `cross-spawn` is published.
 

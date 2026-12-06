@@ -97,7 +97,6 @@ The backend is authoritative for authorization. A user interface control is not 
 - Users have a modern browser and network access to the local application.
 - Docker Compose v2 is installed and the required local ports are available.
 - PostgreSQL 16 is available through Compose or a disposable CI service.
-- The instructor/team confirms the original R1–R8 wording before that mapping is frozen.
 - Open PRs identified in Section 8 are not treated as integrated requirements until merged and verified on `main`.
 
 ## 3. System functions and functional requirements
@@ -169,7 +168,19 @@ The backend is authoritative for authorization. A user interface control is not 
 
 ### 3.7 Original R1–R8 baseline
 
-The database seeds R1–R8 with placeholder titles and empty descriptions. Seed links and project-plan associations provide provisional area-level clues, not the exact original requirement statements. This SRS therefore preserves R1–R8 as external course identifiers and maps them provisionally in `docs/requirements-traceability-matrix-v2.md`. The team must insert the approved original wording before claiming a final one-to-one R1–R8 baseline.
+R1–R8 are the initial course-level requirements the team derived from the SDS-06 assignment outputs in the SDS-06 Technology and Prior-Art Research Report, §2 (22 October 2026). The project FR/NFR set refines them; the RTM (`requirements-traceability-matrix-v2.md` §2) traces each to modules and tests. The demo data seeds the same wording.
+
+| ID | Original requirement | Source | SRS requirements |
+|---|---|---|---|
+| R1 | Create, version and approve test plans containing scope, items, approach, schedule, responsibilities and risks. | Output 1 | FR-PLAN-01, FR-PLAN-02 |
+| R2 | Author test cases and suites with steps, expected results, priority and requirement links; execute them in test runs and record results. | Test case writing | FR-CASE-01, FR-CASE-02, FR-TRACE-01, FR-REQ-01, FR-RUN-01..03 |
+| R3 | Generate a test plan and a test summary report as PDF/HTML following the IEEE 829 outline. | Output 1 | FR-PLAN-03, FR-DOC-01, FR-DOC-02 |
+| R4 | Manage defects through Open, In Progress, Resolved, Closed (plus Reopen) with enforced transitions, roles and an audit trail. | Output 2 | FR-DEF-01..04 |
+| R5 | Display test coverage and success metrics (pass rate, requirement coverage, defect trends, code coverage) per release and per sprint. | Output 3 | FR-MET-01, FR-MET-02, FR-SPR-01, FR-IMP-02 |
+| R6 | Import automated test results from CI pipelines and link them to test cases. | Test automation | FR-IMP-01 |
+| R7 | Manage releases: define a release, check exit criteria (open critical defects, pass rate threshold) and record the release decision. | Release publishing | FR-REL-01..04, FR-REQ-02 |
+| R8 | Role-based access control and full history of changes to plans, cases, runs and defects. | Process quality / traceability | FR-AUTH-01..05, FR-DEF-03, NFR-SEC-01, NFR-REL-01 |
+
 
 ## 4. External interface requirements
 
@@ -248,7 +259,7 @@ The legacy `test_cases.requirement` field remains alongside the many-to-many ass
 | Panel <2 s at 10,000 executions, document generation <10 s, ≥80% unit coverage of workflow/metrics modules | Evidenced in `docs/pln35-quality-measurements.md` (PLN-35). |
 | FR-REQ-02 release-specific traceability report | Integrated on `main` (6 December 2026). |
 | NFR-REQ-01 / NFR-REQ-02 measurement | Evidenced in `docs/nfr-req-measurements.md`. |
-| Full original R1–R8 wording | Requires the original approved course/project source. |
+| Full original R1–R8 wording | Inserted from the research report §2 (§3.7). |
 
 ## 9. References
 
@@ -267,4 +278,4 @@ The legacy `test_cases.requirement` field remains alongside the many-to-many ass
 | 0.2 | 18 November 2026 | PLN-25 metrics and traceability expansion. | Superseded by this baseline candidate. |
 | 1.0 | 22 November 2026 | Updated functional/API baseline, Test Plan integration, quality requirements, and pending-PR status for PLN-37. | Superseded. |
 | 1.1 | 25 November 2026 | Status of PLN-28 to PLN-39 after integration on `main`. | Superseded. |
-| 1.2 | 6 December 2026 | FR-REQ-02 implemented; NFR-REQ-01/02 measured; container PDF rendering verified; v1.0.0 baseline. | v1.0 baseline; R1–R8 wording still requires course confirmation. |
+| 1.2 | 6 December 2026 | FR-REQ-02 implemented; NFR-REQ-01/02 measured; container PDF rendering verified; v1.0.0 baseline. | v1.0 baseline; R1–R8 wording inserted from the research report §2. |

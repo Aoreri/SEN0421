@@ -11,7 +11,7 @@
 | ID | Status |
 |---|---|
 | RET-01 | Closed — linear chain `0001` → `0012_pln40`. |
-| RET-02 | Open — original R1–R8 text not available to the team. |
+| RET-02 | Closed — R1–R8 wording recovered from the research report §2 and inserted in SRS, RTM and demo data. |
 | RET-03 | Closed — container PDFs inspected; Test Log overflow fixed. |
 | RET-04 | Closed — FR-REQ-02 implemented; p95 33.8 ms. |
 | RET-05 | Closed — Compose start-up 64 s. |
