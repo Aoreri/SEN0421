@@ -4,11 +4,11 @@
 **Project ID:** SDS-06  
 **Plan item:** PLN-37  
 **Standard basis:** ISO/IEC/IEEE 29148:2018 — Requirements Engineering  
-**Version:** 1.1 — Baseline candidate for team approval  
-**Prepared:** 25 November 2026  
+**Version:** 1.2 — v1.0 baseline  
+**Prepared:** 6 December 2026  
 **Repository:** [Aoreri/SEN0421](https://github.com/Aoreri/SEN0421)
 
-> This document describes the requirements and implementation status visible in `main` on 25 November 2026. An item marked **In review** is implemented only on an open pull-request branch and is not part of the integrated baseline. This is a project-tailored SRS, not a declaration of formal ISO/IEC/IEEE 29148 conformance.
+> This document describes the requirements and implementation status visible in `main` on 6 December 2026 (v1.0.0). This is a project-tailored SRS, not a declaration of formal ISO/IEC/IEEE 29148 conformance.
 
 ## 1. Introduction
 
@@ -108,7 +108,7 @@ The backend is authoritative for authorization. A user interface control is not 
 |---|---|---|---|
 | FR-AUTH-01 | The system shall accept a valid username/password pair and return a signed bearer token with the user's identity and role. | High | Implemented: `POST /api/auth/login`. |
 | FR-AUTH-02 | The system shall validate a bearer token and return the authenticated user's identity. | High | Implemented: `GET /api/auth/me`. |
-| FR-AUTH-03 | The system shall enforce role checks on protected write and workflow operations at the backend. | High | Implemented for current protected operations. Read-endpoint authentication hardening is in PR #39 and remains a separate integration item. |
+| FR-AUTH-03 | The system shall enforce role checks on protected write and workflow operations at the backend. | High | Implemented for all read and write endpoints (PLN-29, PR #39). |
 | FR-AUTH-04 | The system shall restrict Tester and Developer users to the projects they are members of, and shall let Admin and Test Lead users add and remove project members. | Medium | Implemented: PLN-40, `app/access.py`, `/api/projects/{id}/members`. |
 | FR-AUTH-05 | The system shall let an Admin create Test Lead, Tester, and Developer accounts and delete non-Admin accounts; Admin accounts shall not be created through the system. | Medium | Implemented: PLN-40, `POST`/`DELETE /api/users`, Users screen. |
 
@@ -129,7 +129,7 @@ The backend is authoritative for authorization. A user interface control is not 
 | FR-TRACE-01 | The system shall maintain a many-to-many association between test cases and requirements and expose the association from both directions. | High | Implemented. |
 | FR-TRACE-02 | The system shall reject missing, invalid, or cross-project requirement/suite links without partially changing stored relationships. | High | Implemented. |
 | FR-REQ-01 | Every test case shall be linked to at least one valid requirement; creation without a requirement and removal of all requirement links shall be rejected with HTTP 422. | High | Implemented and covered by `test_test_case_and_suite_validation_and_conflicts`. |
-| FR-REQ-02 | For a selected release, the system shall show each requirement's linked test-case count and Passed, Failed, and Not Run counts. | High | Gap: a release-specific per-requirement report is not present in the integrated baseline. |
+| FR-REQ-02 | For a selected release, the system shall show each requirement's linked test-case count and Passed, Failed, and Not Run counts. | High | Implemented: `GET /api/releases/{id}/requirement-results` and the Releases screen table; counts use the latest result in the release's runs. |
 
 ### 3.4 Test execution and defect management
 
@@ -162,7 +162,7 @@ The backend is authoritative for authorization. A user interface control is not 
 | FR-IMP-02 | The system shall import Cobertura line/branch coverage evidence and associate it with project/import metadata. | Medium | Implemented. |
 | FR-PLAN-01 | The system shall manage versioned Test Plan records with `Draft`, `In Review`, and `Approved` states and enforce valid transitions. | High | Implemented. |
 | FR-PLAN-02 | The system shall preserve point-in-time Test Plan snapshots containing rendered HTML and structured data. | High | Implemented. |
-| FR-PLAN-03 | The system shall export a live Test Plan or stored snapshot as HTML or PDF. | Medium | Implemented at API level. Actual WeasyPrint rendering in the supported container must still be verified; the application includes a fallback path. |
+| FR-PLAN-03 | The system shall export a live Test Plan or stored snapshot as HTML or PDF. | Medium | Implemented; WeasyPrint 63.1 rendering verified in the backend container (multi-page PDFs inspected). |
 | FR-DOC-01 | The system should generate Test Incident Reports and Test Logs for defects and test runs, with snapshot and HTML/PDF export. | Medium | Implemented: PLN-39 (PR #37); downloads send the bearer token. |
 | FR-DOC-02 | The system should generate a release-based Test Summary Report with outcome totals, per-requirement results, defect summary, and exit-gate evaluation, with snapshot and HTML/PDF export. | Medium | Implemented: PLN-30 (PR #38). |
 | FR-REL-04 | The system should build and publish versioned v1.0 Docker images and release attachments from a version tag. | Medium | Implemented: PLN-36 (PR #46/#49) — tag-triggered workflow; a release exists only after a `v*.*.*` tag is pushed. |
@@ -175,7 +175,7 @@ The database seeds R1–R8 with placeholder titles and empty descriptions. Seed 
 
 ### 4.1 User interface
 
-The integrated frontend exposes the dashboard/metrics panel at `/`, test-case and traceability management at `/test-cases`, test-run execution at `/test-runs`, project/requirement management at `/projects`, login/role selection at `/login`, and defect details at `/defects/:id`. The dedicated Test Plan management screen is in review under PLN-31, PR #41; the Test Plan API is already available in `main`.
+The integrated frontend exposes the dashboard/metrics panel at `/`, test-case and traceability management at `/test-cases`, test-run execution at `/test-runs`, project/member/requirement management at `/projects`, Test Plan management at `/test-plans`, release management with requirement results at `/releases`, JUnit/coverage imports at `/junit-imports`, account management at `/users`, login at `/login`, and defect details at `/defects/:id`. The UI is available in Turkish and English.
 
 ### 4.2 REST API
 
@@ -189,7 +189,7 @@ All application API routes are under `/api`. The principal route groups are:
 | Suites / cases / traceability | `/api/test-suites`, `/api/test-cases`, `/api/test-cases/{id}/requirements`, `/api/requirements/{id}/test-cases` |
 | Runs / executions | `/api/test-runs`, `/api/test-runs/{id}`, `/api/test-runs/{run_id}/executions/{execution_id}` and `/defects` subroute |
 | Defects | `/api/defects`, `/api/defects/{id}/transition`, `/api/defects/{id}/history` |
-| Metrics / release gate | `/api/metrics`, `/api/metrics/expanded`, `/api/releases/{id}/gate`, `/criteria`, `/status`, `/waiver` |
+| Metrics / release gate | `/api/metrics`, `/api/metrics/expanded`, `/api/releases/{id}/gate`, `/criteria`, `/status`, `/waiver`, `/requirement-results` |
 | JUnit / Cobertura | `/api/projects/{id}/runs/import`, `/runs/imports`, `/coverage/import` |
 | Test Plans | `/api/test-plans`, `/api/test-plans/{id}/status`, `/snapshots`, `/export` |
 
@@ -197,7 +197,7 @@ FastAPI OpenAPI documentation is available at `/docs` when the backend is runnin
 
 ### 4.3 Authentication interface
 
-Protected operations accept `Authorization: Bearer <token>`. The login endpoint returns an HS256-signed token with an eight-hour lifetime. Read-endpoint authentication hardening is being addressed by PLN-29 (PR #39); until that change is merged, some GET endpoints in the current baseline remain public.
+Protected operations accept `Authorization: Bearer <token>`. The login endpoint returns an HS256-signed token with an eight-hour lifetime. All application endpoints except `/api/health` and `/api/auth/login` require a valid token (PLN-29).
 
 ### 4.4 Persistence and deployment interfaces
 
@@ -221,13 +221,13 @@ The legacy `test_cases.requirement` field remains alongside the many-to-many ass
 
 | ID | Quality attribute | Requirement / target | Evidence and status |
 |---|---|---|---|
-| NFR-REQ-01 | Performance efficiency | With 200 requirements and 1,000 test cases, the release traceability report shall be generated within 2 seconds at p95 in local Compose. | Target only; the release-specific report and benchmark evidence are not yet available. |
-| NFR-REQ-02 | Installability / portability | On a clean machine with stated prerequisites, the stack shall become healthy from one `docker compose up` command within 10 minutes. | Docker Compose and health checks exist; clean-machine elapsed-time evidence is still required. |
-| NFR-SEC-01 | Security | Passwords shall be stored as bcrypt hashes; tokens shall be signed and time-limited; protected operations shall enforce backend role checks. | Core mechanisms are implemented. Public demo credentials are not production-safe. GET-endpoint hardening and audit work is in PR #39. |
+| NFR-REQ-01 | Performance efficiency | With 200 requirements and 1,000 test cases, the release traceability report shall be generated within 2 seconds at p95 in local Compose. | Met: p95 33.8 ms over 30 samples (`docs/nfr-req-measurements.md`). |
+| NFR-REQ-02 | Installability / portability | On a clean machine with stated prerequisites, the stack shall become healthy from one `docker compose up` command within 10 minutes. | Met: 64 s from an empty Compose project with `--no-cache --pull` builds; base images already present locally (`docs/nfr-req-measurements.md`). |
+| NFR-SEC-01 | Security | Passwords shall be stored as bcrypt hashes; tokens shall be signed and time-limited; protected operations shall enforce backend role checks. | Implemented for all endpoints; CI Bandit and npm audit gates. Demo credentials exist only with `DEMO_MODE=1`. |
 | NFR-REL-01 | Reliability / data integrity | Every accepted defect creation and transition shall append history; PostgreSQL shall reject history UPDATE/DELETE. | Implemented and covered by PostgreSQL integration tests. |
 | NFR-MAINT-01 | Maintainability | Backend, frontend, persistence, and migrations shall remain separated; PRs shall run lint, type checks, backend tests, PostgreSQL tests, and frontend build. | Repository CI implements these checks. |
 | NFR-TRACE-01 | Traceability | Test cases shall preserve valid requirement links; invalid or cross-project references shall be rejected. | Implemented and covered by API tests. |
-| NFR-OBS-01 | Observability | Test and release reports shall show their scope, source period, denominators, and generation time. | Implemented in metrics/reporting contracts where available; pending report PRs remain subject to integration review. |
+| NFR-OBS-01 | Observability | Test and release reports shall show their scope, source period, denominators, and generation time. | Implemented in metrics and report payloads. |
 
 ## 7. Verification and acceptance
 
@@ -239,15 +239,15 @@ The legacy `test_cases.requirement` field remains alongside the many-to-many ass
 - HTML/PDF response tests prove the response type and basic file signature; they do not alone prove visual or multi-page PDF rendering quality in the target container.
 - Each requirement-to-module-to-test mapping is recorded in `docs/requirements-traceability-matrix-v2.md`.
 
-## 8. Baseline status and known limitations (25 November 2026)
+## 8. Baseline status and known limitations (6 December 2026)
 
 | Item | Status at baseline date |
 |---|---|
 | Core catalogue, traceability, test execution, defect lifecycle, expanded metrics, release gate, JUnit/Cobertura import, Test Plan API | Integrated on `main`. |
 | Test Incident Report / Test Log, Test Summary Report, sprints, Test Plan and release management screens, read-endpoint authentication with bandit/npm audit gates, JUnit auto-defects, Playwright E2E, v1.0 release workflow | Integrated on `main` (PLN-28 to PLN-39). |
 | Panel <2 s at 10,000 executions, document generation <10 s, ≥80% unit coverage of workflow/metrics modules | Evidenced in `docs/pln35-quality-measurements.md` (PLN-35). |
-| FR-REQ-02 release-specific traceability report | Not present in the integrated baseline. |
-| NFR-REQ-01 / NFR-REQ-02 measurement | Not yet evidenced. |
+| FR-REQ-02 release-specific traceability report | Integrated on `main` (6 December 2026). |
+| NFR-REQ-01 / NFR-REQ-02 measurement | Evidenced in `docs/nfr-req-measurements.md`. |
 | Full original R1–R8 wording | Requires the original approved course/project source. |
 
 ## 9. References
@@ -266,4 +266,5 @@ The legacy `test_cases.requirement` field remains alongside the many-to-many ass
 | 0.1 | 11 November 2026 | Initial project requirements draft. | Superseded. |
 | 0.2 | 18 November 2026 | PLN-25 metrics and traceability expansion. | Superseded by this baseline candidate. |
 | 1.0 | 22 November 2026 | Updated functional/API baseline, Test Plan integration, quality requirements, and pending-PR status for PLN-37. | Superseded. |
-| 1.1 | 25 November 2026 | Status of PLN-28 to PLN-39 after integration on `main`. | Candidate for team/instructor review; not yet approved. |
+| 1.1 | 25 November 2026 | Status of PLN-28 to PLN-39 after integration on `main`. | Superseded. |
+| 1.2 | 6 December 2026 | FR-REQ-02 implemented; NFR-REQ-01/02 measured; container PDF rendering verified; v1.0.0 baseline. | v1.0 baseline; R1–R8 wording still requires course confirmation. |

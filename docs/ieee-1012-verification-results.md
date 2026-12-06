@@ -5,6 +5,24 @@
 **Prepared:** 22 November 2026  
 **Status:** Interim evidence register; final integrated V&V must be repeated after the remaining PRs merge.
 
+> **Final status (6 December 2026, v1.0.0).** The interim register below was written on 22 November, before PLN-28–PLN-40 were merged. Its open items are now closed, as summarised here. The tables below are kept unchanged as the historical record.
+
+## 0. Final status
+
+| ID | Final result |
+|---|---|
+| V-01 | Pass, except original R1–R8 wording (course source needed). FR-REQ-02 implemented and tested. |
+| V-02 | Pass — SDD reviewed against merged `main`. |
+| V-03, V-06 | Pass on integrated `main` (Ruff, mypy, ESLint, typecheck, build). |
+| V-04, V-05 | Pass — 358 SQLite tests; PostgreSQL 16 job with `alembic upgrade head` green on `main`. |
+| V-07 | Pass, including deduplicated JUnit auto-defects. |
+| V-08 to V-10 | Pass — four report types rendered by WeasyPrint 63.1 in the backend container (2–3 pages each) and inspected; Test Log table overflow found and fixed. |
+| V-11 | Pass — Bandit 0 High/0 Medium, npm audit 0, read endpoints require authentication. |
+| V-12 | Pass — release workflow merged, v1.0.0 tag created; publication waits for the release environment's second approver. |
+| V-13 | Pass — p95 33.8 ms (NFR-REQ-01) and PLN-35 dashboard/document timings. |
+| V-14 | Pass — Compose start-up 64 s (NFR-REQ-02). |
+| V-15 | Pass — demo video published. |
+
 ## 1. Purpose and method
 
 This record summarizes available verification and validation evidence for SDS-06. It distinguishes automated checks, API/database behavior tests, static analysis, environment measurements, and user demonstration. The evidence is reported at the scope actually tested; it is not a declaration that all IEEE 1012 process requirements have been independently fulfilled.

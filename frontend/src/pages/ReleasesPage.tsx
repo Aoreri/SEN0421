@@ -8,7 +8,9 @@ import {
   Project,
   Release,
   ReleaseGateStatus,
+  ReleaseRequirementResults,
   ReleaseStatus,
+  RequirementResultRow,
   Sprint,
   TestSummaryReportSnapshotSummary,
   User,
@@ -37,6 +39,7 @@ export function ReleasesPage({ user }: ReleasesPageProps) {
     null,
   );
   const [gate, setGate] = useState<ReleaseGateStatus | null>(null);
+  const [reqResults, setReqResults] = useState<ReleaseRequirementResults | null>(null);
   const [metrics, setMetrics] = useState<ExpandedMetrics | null>(null);
   const [snapshots, setSnapshots] = useState<TestSummaryReportSnapshotSummary[]>([]);
   const [saving, setSaving] = useState(false);
@@ -76,17 +79,20 @@ export function ReleasesPage({ user }: ReleasesPageProps) {
   const loadRelease = useCallback(async () => {
     if (releaseId === null) {
       setGate(null);
+      setReqResults(null);
       setMetrics(null);
       setSnapshots([]);
       return;
     }
     try {
-      const [g, m, s] = await Promise.all([
+      const [g, rr, m, s] = await Promise.all([
         api.releaseGate(releaseId),
+        api.releaseRequirementResults(releaseId),
         api.expandedMetrics(releaseId, { sprintId }),
         api.summaryReportSnapshots(releaseId),
       ]);
       setGate(g);
+      setReqResults(rr);
       setMetrics(m);
       setSnapshots(s);
       setError("");
@@ -180,6 +186,17 @@ export function ReleasesPage({ user }: ReleasesPageProps) {
   const projectName = (id: number) =>
     projects.find((p) => p.id === id)?.name ?? t("Proje #{id}", { id });
   const activeSprint = sprints.find((s) => s.id === sprintId) ?? null;
+
+  const reqResultColumns: DataTableColumn<RequirementResultRow>[] = [
+    { key: "requirement_id", header: t("Gereksinim"), render: (r) => <strong>{r.requirement_id}</strong> },
+    { key: "title", header: t("Başlık"), render: (r) => r.title },
+    { key: "test_case_count", header: t("Bağlı Vaka"), render: (r) => r.test_case_count },
+    { key: "passed", header: "Passed", render: (r) => <span className="badge passed">{r.passed}</span> },
+    { key: "failed", header: "Failed", render: (r) => <span className="badge failed">{r.failed}</span> },
+    { key: "blocked", header: "Blocked", render: (r) => r.blocked },
+    { key: "skipped", header: "Skipped", render: (r) => r.skipped },
+    { key: "not_run", header: "Not Run", render: (r) => r.not_run },
+  ];
 
   const snapshotColumns: DataTableColumn<TestSummaryReportSnapshotSummary>[] = [
     { key: "id", header: "#", render: (s) => `#${s.id}` },
@@ -330,6 +347,26 @@ export function ReleasesPage({ user }: ReleasesPageProps) {
         onCreateWaiver={handleCreateWaiver}
         onDeleteWaiver={handleDeleteWaiver}
       />
+
+      {reqResults && (
+        <section>
+          <div className="section-header">
+            <div>
+              <h2>{t("Sürüm Bazlı Gereksinim Sonuçları")}</h2>
+              <p className="section-desc">
+                {t("Her gereksinim için bu sürümün koşumlarındaki en son sonuç (FR-REQ-02)")}
+              </p>
+            </div>
+          </div>
+          <DataTable
+            columns={reqResultColumns}
+            rows={reqResults.requirements}
+            getRowKey={(r) => r.requirement_id}
+            emptyMessage="Bu projede gereksinim yok."
+            ariaLabel="Sürüm bazlı gereksinim sonuçları"
+          />
+        </section>
+      )}
 
       {releaseId !== null && (
         <section>

@@ -4,6 +4,21 @@
 **Prepared:** 22 November 2026  
 **Review point:** After the November sprint increments; before final v1.0 acceptance.
 
+> **Final status (6 December 2026, v1.0.0).** The interim register below was written on 22 November, before PLN-28–PLN-40 were merged. Its open items are now closed, as summarised here. The tables below are kept unchanged as the historical record.
+
+## 0. Action closure
+
+| ID | Status |
+|---|---|
+| RET-01 | Closed — linear chain `0001` → `0012_pln40`. |
+| RET-02 | Open — original R1–R8 text not available to the team. |
+| RET-03 | Closed — container PDFs inspected; Test Log overflow fixed. |
+| RET-04 | Closed — FR-REQ-02 implemented; p95 33.8 ms. |
+| RET-05 | Closed — Compose start-up 64 s. |
+| RET-06 | Closed — read-endpoint auth, Bandit, npm audit, project membership. |
+| RET-07 | Closed — video published on YouTube and linked in the final report. |
+| RET-08 | Closed — all checks green on the v1.0.0 commit. |
+
 ## 1. What worked well
 
 - Work was decomposed into plan items with named owners, dates, branches, and pull requests.

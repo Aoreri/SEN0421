@@ -1,0 +1,61 @@
+{
+  "requirement": "NFR-REQ-01 / FR-REQ-02",
+  "measured_at_utc": "2026-12-06T18:08:10+00:00",
+  "endpoint": "GET /api/releases/{id}/requirement-results (HTTP, Docker Compose backend + PostgreSQL 16)",
+  "dataset": {
+    "requirements": 200,
+    "test_cases": 1000,
+    "requirement_links": 1500,
+    "release_executions_with_result": 900,
+    "seed_seconds": 37.5
+  },
+  "samples_ms": [
+    16.008,
+    15.426,
+    13.81,
+    13.709,
+    30.171,
+    14.068,
+    31.634,
+    13.277,
+    33.905,
+    13.652,
+    31.793,
+    13.806,
+    14.067,
+    33.84,
+    14.295,
+    31.413,
+    14.024,
+    30.992,
+    13.614,
+    15.265,
+    16.626,
+    32.883,
+    15.075,
+    31.157,
+    31.056,
+    30.751,
+    29.192,
+    31.673,
+    26.864,
+    14.139
+  ],
+  "first_ms": 16.008,
+  "median_ms": 16.317,
+  "p95_ms": 33.84,
+  "max_ms": 33.905,
+  "limit_p95_ms": 2000.0,
+  "passed": true,
+  "client": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "environment": {
+    "host": "Windows 11 Pro, AMD Ryzen (Family 25 Model 33), 12 mantıksal işlemci",
+    "docker": "Docker Engine 29.9.3, Compose 5.7.1",
+    "database": "postgres:16 (16.16)",
+    "backend": "docker compose backend imajı (Uvicorn), DEMO_MODE=1",
+    "concurrency": "tek istemci, localhost HTTP"
+  }
+}

@@ -1,96 +1,91 @@
-# SDS-06 — Final Project Deliverable Report (Draft for Report #4)
+# SDS-06 — Final Project Deliverable Report
 
-**Plan item:** PLN-38  
+**Plan items:** PLN-38, PLN-41  
 **Project:** SDS-06 — Agile Test and Defect Tracking System  
-**Prepared:** 22 November 2026  
-**Target project completion:** 26 November 2026  
-**Target report submission:** 27 November 2026  
-**Status:** Draft; final merge/release/video evidence must be inserted before submission.
+**Version:** v1.0.0  
+**Updated:** 6 December 2026  
+**Status:** Final. One item remains outside the team's control (original R1–R8 wording, see §8).
 
 ## Executive summary
 
-SDS-06 is a web-based system for requirements traceability, test planning, test execution, defect lifecycle management, release criteria, imports, metrics, and test documentation. The integrated codebase provides a React/TypeScript frontend, FastAPI backend, SQLAlchemy/Alembic persistence layer, PostgreSQL 16 database, Docker Compose environment, and GitHub Actions verification pipeline.
+SDS-06 is a web-based system for requirements traceability, test planning, test execution, defect lifecycle management, release criteria, imports, metrics and test documentation. It consists of a React/TypeScript frontend (Turkish/English), a FastAPI backend, a SQLAlchemy/Alembic persistence layer on PostgreSQL 16, a Docker Compose environment and a GitHub Actions verification and release pipeline.
 
-The project has a substantial integrated baseline: project/release/requirement management, test suites and test cases, many-to-many traceability, interactive Test Runs and Executions, defect transitions and history, execution-based defect closure verification, expanded metrics, release gate controls, JUnit/Cobertura imports, and versioned Test Plan API/snapshots/exports. Additional work for Test Incident Reports, Test Logs, Test Summary Reports, security hardening, sprint filtering, Test Plan UI, and v1.0 release automation is represented by open PRs and must not be treated as integrated until merged.
+All planned work items PLN-01 to PLN-40 are merged to `main`. After the 27 November report, the last open requirement FR-REQ-02 was implemented, NFR-REQ-01 and NFR-REQ-02 were measured, PDF rendering was inspected in the backend container, and the v1.0.0 tag was created.
 
-**Interim conclusion:** The project is not yet ready for unconditional final acceptance. The migration chain, PDF renderer, required performance/clean-machine measurements, final release workflow, and demo video remain explicit closure items.
+- Live demo: <https://demo.sds06iku-522602a2.sslip.io/>
+- Demo video: <https://www.youtube.com/watch?v=1D5P8kdMSaI>
 
-## 1. Project scope and delivered system
+## 1. Delivered system
 
-The application supports four roles: Admin, Test Lead, Tester, and Developer. It manages project data and test assets, preserves requirement links, records execution outcomes, associates failures with defects, enforces server-side lifecycle rules, and reports test/release metrics.
+Four roles (Admin, Test Lead, Tester, Developer) with project membership. Integrated features:
 
-### 1.1 Integrated features on `main`
-
-- JWT-based login and role-based protection of write/workflow operations.
-- Project, release, and requirement catalogue CRUD.
-- Test Suite and Test Case CRUD, ordered steps, expected result, priority, automation flag, stable IDs, and requirement links.
-- Test Run and Test Execution lifecycle with Passed/Failed/Blocked/Skipped outcomes and execution-defect links.
-- Defect lifecycle, append-only history, and Passed-verification requirement before `Resolved → Closed` for a linked case.
-- Base and expanded SQL metrics, dashboard charts, release statuses, configurable exit criteria, and waiver records.
-- JUnit XML import with stable-key mapping and unmatched-result reporting; Cobertura coverage import.
-- Versioned Test Plan records, `Draft/In Review/Approved` workflow, snapshots, and HTML/PDF API exports.
-
-### 1.2 Features awaiting integration/release
-
-| Work | Evidence | Current disposition |
-|---|---|---|
-| Sprint entity and sprint metrics filter | PLN-28, PR #34 | Open PR. |
-| Test Incident Report and Test Log generation | PLN-39, PR #37 | Open PR. |
-| Test Summary Report generation | PLN-30, PR #38 | Open PR. |
-| Read-endpoint authentication and security scans | PLN-29, PR #39 | Open PR. |
-| v1.0 release workflow and report attachments | PLN-36, PR #40 | Open PR; no release tag/asset claim yet. |
-| Test Plan management UI | PLN-31, PR #41 | Open PR. |
+- JWT login; authentication and role checks on all read and write endpoints; Tester/Developer see only member projects; Admin manages non-Admin accounts.
+- Project, release, sprint and requirement catalogue; test suites and test cases with ordered steps and mandatory requirement links (many-to-many traceability matrix).
+- Test runs and executions (Passed/Failed/Blocked/Skipped), defect creation from failed executions.
+- Server-enforced defect transitions, append-only history (PostgreSQL trigger), verified closure.
+- Metrics dashboard with release/sprint filters; release exit gate with configurable criteria and waivers.
+- **Release requirement results (FR-REQ-02):** per requirement, linked test-case count and Passed/Failed/Blocked/Skipped/Not Run counts from the release's latest results.
+- JUnit XML and Cobertura imports; deduplicated automatic defects from failed JUnit results.
+- IEEE 829 documents with HTML/PDF export and snapshots: Test Plan (Draft → In Review → Approved), Test Incident Report, Test Log, Test Summary Report.
+- Docker Compose deployment with health checks; tag-triggered release workflow (GHCR images, report attachment, SHA-256 manifest).
 
 ## 2. Verification summary
 
-The detailed records are in `ieee-1012-verification-results.md` and `test-summary-report-v1.0.md`. The current evidence includes API/integration coverage for catalogue, traceability, execution, defects, metrics, release gate, imports, and Test Plan behavior; PostgreSQL 16 history-integrity tests; and frontend lint/typecheck/build checks.
+| Evidence | Result |
+|---|---|
+| Backend pytest (SQLite) | 358 passed, 3 PostgreSQL-only skipped |
+| Backend PostgreSQL 16 CI job | `alembic upgrade head` + full suite green on `main` |
+| Ruff / mypy / Bandit | Clean; Bandit 0 High / 0 Medium |
+| Frontend ESLint / typecheck / build / unit | Clean; npm audit 0 vulnerabilities |
+| Playwright E2E on Docker Compose | 3 / 3 scenarios pass |
+| Unit coverage of `main.py`, `runs.py`, `metrics.py` | 100% line and branch each (PLN-35) |
+| Dashboard at 10,000 executions | max 0.43 s (< 2 s) |
+| Document generation | Test Plan PDF max 2.28 s (< 10 s) |
+| NFR-REQ-01 (200 req. / 1,000 cases) | p95 33.8 ms (≤ 2 s) |
+| NFR-REQ-02 Compose start-up | 64 s, all services healthy (≤ 10 min) |
+| Container PDF inspection | 4 report types, WeasyPrint 63.1, 2–3 pages each; Test Log overflow fixed |
 
-The reviewed open feature PR branches report successful CI checks. Their individual test counts are not added together because test suites overlap and the branches have not all been verified as one integrated build. The combined integrated mainline must be tested again after the PRs merge and Alembic revisions are sequenced.
+Details: `ieee-1012-verification-results.md`, `pln35-quality-measurements.md`, `nfr-req-measurements.md`, `test-summary-report-v1.0.md`.
 
 ## 3. ISO/IEC 25010 product quality evaluation
 
-The project-level quality assessment is in `iso-25010-quality-evaluation.md`. ISO/IEC 25010:2023's nine product-quality characteristics are considered. Functional suitability, reliability, maintainability, and parts of flexibility have useful implementation/test evidence. Performance efficiency, installability, PDF rendering quality, and security hardening require additional measurements or integration work. The evaluation is an evidence-based project assessment, not a certification claim.
+See `iso-25010-quality-evaluation.md` (§0 final status). Functional suitability, performance efficiency, security, reliability, maintainability and compatibility are evidenced with measurements or tests. Interaction capability is partly evidenced (E2E flows, bilingual UI; no formal WCAG study). This is an evidence-based project assessment, not a certification.
 
 ## 4. IEEE 1012 verification and validation
 
-The verification register is in `ieee-1012-verification-results.md`. It records requirements/design review, static analysis, backend tests, PostgreSQL integration, frontend build, imports, document generation, and known gaps. The current status is conditional: integrated migration verification, target-container PDF inspection, performance/clean-machine measurements, and a recorded demo remain outstanding.
+See `ieee-1012-verification-results.md` (§0 final status). V-01 to V-15 are closed except the R1–R8 source confirmation in V-01.
 
 ## 5. Standards alignment
 
-`standards-compliance-checklist.md` maps the project to ISO/IEC/IEEE 12207, ISO/IEC/IEEE 29148:2018, IEEE 1016, ISO/IEC/IEEE 29119-2/-3, legacy IEEE 829 artefact naming, IEEE 1012-2024, and ISO/IEC 25010:2023. The mapping is tailored to the academic scope and does not assert formal conformance to all clauses.
+`standards-compliance-checklist.md` maps the project to ISO/IEC/IEEE 12207, ISO/IEC/IEEE 29148:2018, IEEE 1016, ISO/IEC/IEEE 29119-2/-3, legacy IEEE 829 artefact names, IEEE 1012-2024 and ISO/IEC 25010:2023. The mapping is tailored to the academic scope.
 
 ## 6. Retrospective
 
-The team established useful task decomposition, typed API boundaries, migration-driven persistence, traceability, negative API tests, PostgreSQL-specific integrity tests, and CI evidence. The main integration challenges were parallel migration numbering, incomplete original R1–R8 source wording, PDF renderer/target-container verification, and the difference between a green feature branch and the combined release baseline.
-
-The improvement actions and follow-up owners are listed in `retrospective.md`.
+See `retrospective.md`. Main lessons: plan-item traceability from commit to requirement, server-side rule enforcement, measuring before claiming, and coordinating parallel migrations.
 
 ## 7. Final demonstration video
 
-**Recording status:** Recorded from the integrated application following `demo-video-script.md`.
+Recorded from the integrated application following `demo-video-script.md` and published at <https://www.youtube.com/watch?v=1D5P8kdMSaI>.
 
 ## 8. Final acceptance checklist
 
-- [ ] All required open PRs reviewed and merged to `main`.
-- [ ] Alembic migrations form one unique, linear chain starting at the current `0010` baseline; PostgreSQL 16 `alembic upgrade head` passes.
-- [ ] Backend Ruff, mypy, pytest, PostgreSQL tests, frontend lint, typecheck, and build pass on the integrated release commit.
-- [ ] Read-endpoint auth/security work is integrated and scan evidence is attached.
-- [ ] Test Incident Report, Test Log, Test Summary Report, and Test Plan PDFs are generated and visually inspected in the supported container.
-- [ ] FR-REQ-02 and NFR-REQ-01 performance evidence is complete or formally accepted as a documented deviation.
-- [ ] NFR-REQ-02 clean-machine Compose timing is recorded or formally accepted as a documented deviation.
-- [ ] v1.0.0 tag, GitHub Release, Docker images, and report attachments exist (after release workflow execution).
-- [x] Demo video is recorded.
-- [ ] Original R1–R8 wording is confirmed and the RTM is approved.
+- [x] All planned PRs reviewed and merged to `main` (PLN-28 to PLN-40).
+- [x] Alembic migrations form one linear chain (`0001` → `0012_pln40`); PostgreSQL 16 `alembic upgrade head` passes.
+- [x] Backend Ruff, mypy, pytest, PostgreSQL tests, frontend lint, typecheck and build pass on `main`.
+- [x] Read-endpoint authentication and security scans integrated (Bandit, npm audit).
+- [x] Test Incident Report, Test Log, Test Summary Report and Test Plan PDFs generated and inspected in the backend container.
+- [x] FR-REQ-02 implemented and NFR-REQ-01 measured (p95 33.8 ms).
+- [x] NFR-REQ-02 Compose start-up time recorded (64 s).
+- [x] v1.0.0 tag created; the release workflow publishes the GitHub Release and images after the release environment's second-member approval.
+- [x] Demo video recorded and published.
+- [ ] Original R1–R8 wording confirmed — requires the course source; mapping remains provisional.
 
 ## 9. Report references
 
-- `srs.md` — SRS v1.0.
+- `srs.md` — SRS v1.2.
 - `software-design-description.md` — SDD v1.0.
-- `requirements-traceability-matrix-v2.md` — RTM v2.
+- `requirements-traceability-matrix-v2.md` — RTM v2.1.
 - `installation-and-user-guide.md` — installation and usage.
-- `iso-25010-quality-evaluation.md` — product quality evaluation.
-- `ieee-1012-verification-results.md` — verification/validation evidence.
-- `standards-compliance-checklist.md` — standards mapping.
-- `retrospective.md` — lessons and actions.
-- `demo-video-script.md` — final video storyboard and recording checklist.
-- `test-summary-report-v1.0.md` — interim Test Summary Report.
+- `iso-25010-quality-evaluation.md`, `ieee-1012-verification-results.md`, `standards-compliance-checklist.md`, `retrospective.md`.
+- `pln35-quality-measurements.md`, `nfr-req-measurements.md` — measurements.
+- `demo-video-script.md`, `test-summary-report-v1.0.md`.

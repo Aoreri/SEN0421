@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <title>{{ identifier }} - {{ run.name }}</title>
   <style>
+    /* 9 sütunlu yürütme tablosu dikey A4'e sığmıyordu; yatay sayfa + sabit tablo düzeni. */
     @page {
-      size: A4;
-      margin: 20mm;
+      size: A4 landscape;
+      margin: 12mm;
+    }
+    @media print {
+      body { padding: 0; }
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -33,6 +37,10 @@
       color: #0f766e;
       border-bottom: 1px solid #e5e7eb;
       padding-bottom: 4px;
+    }
+    /* WeasyPrint flex gap uygulamıyor; meta alanları bitişik yazılmasın. */
+    .meta > span {
+      margin-right: 14px;
     }
     .meta {
       display: flex;
@@ -77,13 +85,15 @@
       border-collapse: collapse;
       margin-top: 8px;
       margin-bottom: 16px;
-      font-size: 12px;
+      font-size: 11px;
+      table-layout: fixed;
     }
     th, td {
       border: 1px solid #d1d5db;
       padding: 6px 8px;
       text-align: left;
       vertical-align: top;
+      overflow-wrap: anywhere;
     }
     th {
       background: #f3f4f6;

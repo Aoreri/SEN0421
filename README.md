@@ -47,6 +47,13 @@ test vakası ↔ gereksinim izlenebilirliği.
 
 ![Projeler ve gereksinimler](docs/screenshots/projects-2x.png)
 
+**Sürüm yönetimi (`/releases`):** sürüm / sprint filtreli metrikler, çıkış kapısı ve
+muafiyet, sürüm bazlı gereksinim sonuçları (her gereksinim için bağlı vaka sayısı ve
+Passed / Failed / Blocked / Skipped / Not Run dağılımı, FR-REQ-02) ve IEEE 829 Test
+Summary Report anlık görüntüleri.
+
+![Sürüm yönetimi ve gereksinim sonuçları](docs/screenshots/releases-2x.png)
+
 | Giriş ekranı | REST API (Swagger) |
 | --- | --- |
 | ![Giriş ekranı](docs/screenshots/login-2x.png) | ![API dokümanı](docs/screenshots/api-docs-2x.png) |
@@ -74,6 +81,7 @@ test vakası ↔ gereksinim izlenebilirliği.
 | IEEE 829 Test Summary Report üretimi: sürüm verisinden toplamlar, özellik/gereksinim bazında sonuçlar, defect özeti ve çıkış kriteri değerlendirmesi; HTML + PDF ve anlık görüntü (snapshot) saklama | R3, R7 | IEEE 829 Test Summary Report; 29119-3 Test Completion Report |
 | Test Plan yönetim ekranı (`/test-plans`): taslak oluşturma/düzenleme, yalnızca API'nin izin verdiği `Draft → In Review → Approved` durum geçişleri, sürüm geçmişi (snapshot) ve HTML / PDF indirme | R1, R3 | IEEE 829 Test Plan; 29119-3 Test Plan |
 | Sürüm yönetim ekranı (`/releases`): durum geçişleri, çıkış kriteri ayarları, Test Lead / Admin muafiyet kaydı, Test Summary Report anlık görüntüsü ve HTML / PDF indirme; sürüm / sprint filtreli metrik paneli | R5, R7 | 29119-2 Test Tamamlama; 29119-3 Test Completion Report |
+| Sürüm bazlı gereksinim sonuçları (`GET /api/releases/{id}/requirement-results`, `/releases` ekranı): her gereksinim için bağlı test vakası sayısı ve o sürümün koşumlarındaki en son sonuca göre Passed / Failed / Blocked / Skipped / Not Run sayıları (FR-REQ-02); 200 gereksinim / 1.000 vakada p95 33,8 ms (NFR-REQ-01) | R2, R7 | 29119-2 Test İzleme ve Kontrol; 29148 izlenebilirlik |
 
 ## Mimari
 
@@ -200,6 +208,10 @@ Sınırlar, doğrulama, API ve migrasyon: [Cobertura sözleşmesi](docs/cobertur
 İş akışı/metrik modüllerinin her birinde satır ve dal birim test kapsamı en az
 %80 olmalıdır. [Çalıştırma yönergesi](quality/README.md) ·
 [Ölçüm raporu ve ISO/IEC 25010 girdileri](docs/pln35-quality-measurements.md).
+
+Sürüm bazlı gereksinim raporu (NFR-REQ-01) ve önbelleksiz Docker Compose kurulum
+süresi (NFR-REQ-02) ayrıca ölçülmüştür: [NFR-REQ-01 / NFR-REQ-02 ölçüm raporu](docs/nfr-req-measurements.md)
+· [ölçüm betiği](quality/fr_req_02_benchmark.py).
 
 ## SQL metrikleri ve sprint yönetimi (PLN-24 — Esra Kaya; PLN-28 — Caner Serbest)
 

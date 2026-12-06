@@ -36,6 +36,7 @@ from .models import (
     User,
     execution_defects,
     project_members,
+    test_case_requirements,
 )
 
 router = APIRouter(prefix="/api", tags=["projects"])
@@ -462,6 +463,55 @@ def get_release_gate(release_id: int, db: DB, user: CurrentUser):
     release = get_or_404(db, Release, release_id)
     require_access(db, user, [release.project_id])
     return release_gate_out(db, release)
+
+
+RESULT_STATUSES = ("Passed", "Failed", "Blocked", "Skipped", "Not Run")
+
+
+@router.get("/releases/{release_id}/requirement-results")
+def get_release_requirement_results(release_id: int, db: DB, user: CurrentUser):
+    """FR-REQ-02: seçili sürümde her gereksinimin bağlı vaka sayısı ve sonuç dağılımı.
+
+    Vakanın sürüm sonucu, bu sürüme ait koşumlardaki en son (executed_at, id) Not Run olmayan
+    yürütmedir; sürümde hiç sonuç girilmemiş vaka Not Run sayılır. Katalog durumu kullanılmaz.
+    """
+    release = get_or_404(db, Release, release_id)
+    require_access(db, user, [release.project_id])
+    reqs = db.execute(
+        select(Requirement.id, Requirement.title)
+        .where(Requirement.project_id == release.project_id)
+        .order_by(Requirement.id)
+    ).all()
+    links: dict[str, list[str]] = {r.id: [] for r in reqs}
+    for req_id, case_id in db.execute(
+        select(test_case_requirements.c.requirement_id, test_case_requirements.c.test_case_id)
+        .join(Requirement, Requirement.id == test_case_requirements.c.requirement_id)
+        .where(Requirement.project_id == release.project_id)
+    ):
+        links[req_id].append(case_id)
+    latest: dict[str, str] = {}
+    for case_id, status in db.execute(
+        select(TestExecution.test_case_id, TestExecution.status)
+        .join(TestRun, TestRun.id == TestExecution.run_id)
+        .where(TestRun.release_id == release.id, TestExecution.status != "Not Run")
+        .order_by(TestExecution.executed_at, TestExecution.id)
+    ):
+        latest[case_id] = status  # sıralı okunduğu için son yazılan en yeni sonuçtur
+    rows = []
+    for r in reqs:
+        cases = sorted(links[r.id])
+        counts = dict.fromkeys(RESULT_STATUSES, 0)
+        for c in cases:
+            counts[latest.get(c, "Not Run")] += 1
+        rows.append({
+            "requirement_id": r.id, "title": r.title, "test_case_count": len(cases),
+            "passed": counts["Passed"], "failed": counts["Failed"], "blocked": counts["Blocked"],
+            "skipped": counts["Skipped"], "not_run": counts["Not Run"], "test_case_ids": cases,
+        })
+    return {
+        "release_id": release.id, "release_version": release.version, "project_id": release.project_id,
+        "basis": "release_runs_latest_result", "generated_at": datetime.now(UTC), "requirements": rows,
+    }
 
 
 @router.put("/releases/{release_id}/criteria", dependencies=WRITE)

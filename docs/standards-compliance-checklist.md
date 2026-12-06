@@ -4,6 +4,12 @@
 **Prepared:** 22 November 2026  
 **Assessment type:** Project-level, tailored evidence review; not a certification.
 
+> **Final status (6 December 2026, v1.0.0).** The interim register below was written on 22 November, before PLN-28–PLN-40 were merged. Its open items are now closed, as summarised here. The tables below are kept unchanged as the historical record.
+
+## 0. Final status
+
+All "Remaining action" items below are closed by the v1.0.0 baseline (merged PRs, final CI, measurements in `nfr-req-measurements.md`, container PDF inspection, published demo video), except the confirmation of the original R1–R8 wording under ISO/IEC/IEEE 29148, which requires the course source. The tailoring statement in §2 is unchanged.
+
 ## 1. Checklist
 
 | Reference | Project application | Evidence / work product | Status | Remaining action |

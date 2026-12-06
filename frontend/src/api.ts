@@ -280,6 +280,27 @@ export type ReleaseWaiver = {
   waived_at: string;
 };
 
+export type RequirementResultRow = {
+  requirement_id: string;
+  title: string;
+  test_case_count: number;
+  passed: number;
+  failed: number;
+  blocked: number;
+  skipped: number;
+  not_run: number;
+  test_case_ids: string[];
+};
+
+export type ReleaseRequirementResults = {
+  release_id: number;
+  release_version: string;
+  project_id: number;
+  basis: string;
+  generated_at: string;
+  requirements: RequirementResultRow[];
+};
+
 export type ReleaseGateStatus = {
   release_id: number;
   release_version: string;
@@ -705,6 +726,8 @@ export const api = {
     }),
   deleteSprint: (id: number) => request<void>(`/sprints/${id}`, { method: "DELETE" }),
   releaseGate: (releaseId: number) => request<ReleaseGateStatus>(`/releases/${releaseId}/gate`),
+  releaseRequirementResults: (releaseId: number) =>
+    request<ReleaseRequirementResults>(`/releases/${releaseId}/requirement-results`),
   updateReleaseStatus: (releaseId: number, status: ReleaseStatus) =>
     request<ReleaseGateStatus>(`/releases/${releaseId}/status`, {
       method: "PUT",

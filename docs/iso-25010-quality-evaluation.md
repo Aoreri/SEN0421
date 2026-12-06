@@ -4,6 +4,24 @@
 **Prepared:** 22 November 2026  
 **Baseline:** Integrated `main` reviewed 22 November 2026; open PR evidence is labelled separately.
 
+> **Final status (6 December 2026, v1.0.0).** The interim register below was written on 22 November, before PLN-28–PLN-40 were merged. Its open items are now closed, as summarised here. The tables below are kept unchanged as the historical record.
+
+## 0. Final status
+
+| Characteristic | Final evidence | Result |
+|---|---|---|
+| Functional suitability | All SRS FRs integrated incl. FR-REQ-02; 358 backend tests, 3 E2E scenarios | Evidenced |
+| Performance efficiency | Dashboard at 10,000 executions max 0.43 s; Test Plan PDF max 2.28 s; FR-REQ-02 report p95 33.8 ms (200 req. / 1,000 cases) | Met |
+| Compatibility | JUnit/Cobertura parsers; CI imports its own reports; OpenAPI | Evidenced |
+| Interaction capability | Role-aware screens, TR/EN UI, Playwright E2E | Partially evidenced (no formal WCAG study) |
+| Reliability | Atomic imports, append-only history on PostgreSQL 16, linear migration chain | Evidenced |
+| Security | Auth on all endpoints, project membership, bcrypt, JWT; Bandit 0 High/Medium; npm audit 0 | Evidenced (academic scope, not a production certification) |
+| Maintainability | 100% line/branch unit coverage in workflow/metrics modules; Ruff/mypy/ESLint/tsc in CI | Evidenced |
+| Flexibility | Compose start-up from empty project 64 s; GHCR images via release workflow | Met |
+| Safety | Not safety-critical by scope | Not applicable |
+
+Q-01 to Q-05 are closed: `nfr-req-measurements.md` (Q-01, Q-02, Q-03), CI Bandit/npm audit and `test_read_endpoints_require_authentication` (Q-04), green `main` CI with `alembic upgrade head` (Q-05).
+
 ## 1. Evaluation basis
 
 This evaluation uses the product quality model in ISO/IEC 25010:2023 (Edition 2, published November 2023). The 2023 model defines nine product-quality characteristics. It replaces the 2011 edition, which ISO lists as withdrawn. This is a project-level evidence-based assessment, not a formal ISO certification or a full normative conformity assessment.

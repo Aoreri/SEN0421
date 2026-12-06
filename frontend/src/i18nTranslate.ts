@@ -767,6 +767,12 @@ export const en: Record<string, string> = {
   "Bu sürüm için henüz Test Summary Report anlık görüntüsü yok.":
     "No Test Summary Report snapshot exists for this release yet.",
   "Test Summary Report anlık görüntüleri": "Test Summary Report snapshots",
+  "Sürüm Bazlı Gereksinim Sonuçları": "Requirement Results by Release",
+  "Her gereksinim için bu sürümün koşumlarındaki en son sonuç (FR-REQ-02)":
+    "Latest result in this release's test runs for each requirement (FR-REQ-02)",
+  "Bağlı Vaka": "Linked Cases",
+  "Bu projede gereksinim yok.": "This project has no requirements.",
+  "Sürüm bazlı gereksinim sonuçları": "Requirement results by release",
   "Kayıtlı proje bulunamadı.": "No saved projects found.",
   "Kayıtlı sürüm bulunamadı.": "No saved releases found.",
   "Sürümler": "Releases",

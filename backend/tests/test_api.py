@@ -1783,3 +1783,44 @@ def test_test_log_snapshots_and_html_pdf_export(client):
     assert client.get(f"/api/test-runs/{rid}/test-log/snapshots/999", headers=as_user("tester")).status_code == 404
     assert client.get(f"/api/test-runs/{rid}/test-log/export?snapshot_id=999", headers=as_user("tester")).status_code == 404
     assert client.get("/api/test-runs/999/test-log/export", headers=as_user("tester")).status_code == 404
+
+
+def test_release_requirement_results_use_latest_release_execution(client):
+    """FR-REQ-02: sürüm bazlı gereksinim sonuçları yalnızca o sürümün koşumlarındaki en son sonucu sayar."""
+    lead, tester = as_user("testlead"), as_user("tester")
+    rel = client.post("/api/releases", json={"project_id": 1, "version": "v-fr-req-02"}, headers=lead).json()
+    other = client.post("/api/releases", json={"project_id": 1, "version": "v-fr-req-02-b"}, headers=lead).json()
+
+    def run_with(results: dict[str, str]) -> None:
+        run = client.post("/api/test-runs", json={"name": "FR-REQ-02", "project_id": 1, "release_id": rel["id"],
+                                                  "test_case_ids": list(results)}, headers=tester).json()
+        for ex in run["executions"]:
+            assert client.post(f"/api/test-runs/{run['id']}/executions/{ex['id']}",
+                               json={"status": results[ex["test_case_id"]]}, headers=tester).status_code == 200
+
+    run_with({"TC-003": "Failed", "TC-005": "Blocked"})
+    run_with({"TC-003": "Passed"})  # daha yeni sonuç önceki Failed'ı geçersiz kılar
+
+    links = {c["id"]: c["requirements"] for c in client.get("/api/test-cases", headers=tester).json()}
+    expected_status = {"TC-003": "passed", "TC-005": "blocked"}
+    res = client.get(f"/api/releases/{rel['id']}/requirement-results", headers=tester)
+    assert res.status_code == 200
+    body = res.json()
+    assert body["release_id"] == rel["id"] and body["basis"] == "release_runs_latest_result"
+    reqs = [r["id"] for r in client.get("/api/requirements", headers=tester).json() if r["project_id"] == 1]
+    assert [r["requirement_id"] for r in body["requirements"]] == sorted(reqs)
+    for row in body["requirements"]:
+        cases = sorted(c for c, rs in links.items() if row["requirement_id"] in rs)
+        assert row["test_case_ids"] == cases and row["test_case_count"] == len(cases)
+        want = {k: 0 for k in ("passed", "failed", "blocked", "skipped")}
+        for c in cases:
+            if c in expected_status:
+                want[expected_status[c]] += 1
+        assert {k: row[k] for k in want} == want
+        assert row["not_run"] == len(cases) - sum(want.values())
+
+    # Başka sürüm: katalog durumu değişse de sürümde sonuç yoksa her şey Not Run
+    rows_b = client.get(f"/api/releases/{other['id']}/requirement-results", headers=tester).json()["requirements"]
+    assert all(r["not_run"] == r["test_case_count"] and r["passed"] == 0 for r in rows_b)
+    assert client.get("/api/releases/999/requirement-results", headers=tester).status_code == 404
+    assert client.get(f"/api/releases/{rel['id']}/requirement-results").status_code == 401
