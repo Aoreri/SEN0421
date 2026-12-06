@@ -144,7 +144,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Security audit (PLN-29)
-        run: npm audit --audit-level=high
+        # Üretim bağımlılıkları (tarayıcıya giden paket) denetlenir. Geliştirme araçlarındaki
+        # cross-spawn GHSA-ghv9-86vm-4v8m için yamalı sürüm yok (7.0.6 son sürüm, yalnızca
+        # Windows'ta etkili, ESLint üzerinden gelir); yamalı sürüm çıkınca --omit=dev kaldırılmalı.
+        run: npm audit --omit=dev --audit-level=high
       - name: ESLint
         run: npm run lint
       - name: TypeScript type check

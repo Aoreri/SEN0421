@@ -17,7 +17,7 @@
 | V-04, V-05 | Pass — 358 SQLite tests; PostgreSQL 16 job with `alembic upgrade head` green on `main`. |
 | V-07 | Pass, including deduplicated JUnit auto-defects. |
 | V-08 to V-10 | Pass — four report types rendered by WeasyPrint 63.1 in the backend container (2–3 pages each) and inspected; Test Log table overflow found and fixed. |
-| V-11 | Pass — Bandit 0 High/0 Medium, npm audit 0, read endpoints require authentication. |
+| V-11 | Pass — Bandit 0 High/0 Medium; npm audit 0 in production dependencies (dev-only `cross-spawn` advisory has no fix, see final report §8); read endpoints require authentication. |
 | V-12 | Pass — release workflow merged, v1.0.0 tag created; publication waits for the release environment's second approver. |
 | V-13 | Pass — p95 33.8 ms (NFR-REQ-01) and PLN-35 dashboard/document timings. |
 | V-14 | Pass — Compose start-up 64 s (NFR-REQ-02). |

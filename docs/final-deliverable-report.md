@@ -36,7 +36,7 @@ Four roles (Admin, Test Lead, Tester, Developer) with project membership. Integr
 | Backend pytest (SQLite) | 358 passed, 3 PostgreSQL-only skipped |
 | Backend PostgreSQL 16 CI job | `alembic upgrade head` + full suite green on `main` |
 | Ruff / mypy / Bandit | Clean; Bandit 0 High / 0 Medium |
-| Frontend ESLint / typecheck / build / unit | Clean; npm audit 0 vulnerabilities |
+| Frontend ESLint / typecheck / build / unit | Clean; npm audit 0 vulnerabilities in production dependencies (see §8 note) |
 | Playwright E2E on Docker Compose | 3 / 3 scenarios pass |
 | Unit coverage of `main.py`, `runs.py`, `metrics.py` | 100% line and branch each (PLN-35) |
 | Dashboard at 10,000 executions | max 0.43 s (< 2 s) |
@@ -79,6 +79,8 @@ Recorded from the integrated application following `demo-video-script.md` and pu
 - [x] v1.0.0 tag created; the release workflow publishes the GitHub Release and images after the release environment's second-member approval.
 - [x] Demo video recorded and published.
 - [ ] Original R1–R8 wording confirmed — requires the course source; mapping remains provisional.
+
+**Note on the npm audit gate (6 December 2026):** advisory GHSA-ghv9-86vm-4v8m (critical) affects `cross-spawn` 7.0.0–7.1.0, which the frontend reaches only through the ESLint development toolchain. No patched release exists (7.0.6 is the latest) and the issue only applies to Windows command spawning. The CI gate therefore audits production dependencies (`npm audit --omit=dev --audit-level=high`, 0 findings); the full audit should be restored once a patched `cross-spawn` is published.
 
 ## 9. Report references
 
