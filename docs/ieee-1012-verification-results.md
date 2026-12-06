@@ -18,7 +18,7 @@
 | V-07 | Pass, including deduplicated JUnit auto-defects. |
 | V-08 to V-10 | Pass — four report types rendered by WeasyPrint 63.1 in the backend container (2–3 pages each) and inspected; Test Log table overflow found and fixed. |
 | V-11 | Pass — Bandit 0 High/0 Medium; npm audit 0 in production dependencies (dev-only `cross-spawn` advisory has no fix, see final report §8); read endpoints require authentication. |
-| V-12 | Pass — release workflow merged, v1.0.0 tag created; publication waits for the release environment's second approver. |
+| V-12 | Pass — release workflow merged and executed: v1.0.0 GitHub Release published with the verified 10-asset bundle, backend/frontend images tagged v1.0.0 on GHCR and inspected. |
 | V-13 | Pass — p95 33.8 ms (NFR-REQ-01) and PLN-35 dashboard/document timings. |
 | V-14 | Pass — Compose start-up 64 s (NFR-REQ-02). |
 | V-15 | Pass — demo video published. |

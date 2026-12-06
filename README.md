@@ -7,6 +7,11 @@ takip platformu. Test planlama, test vakası yazımı, defect yaşam döngüsü 
 yayınlama adımlarını tek yerde yönetir; IEEE 829 dokümanlarını ISO/IEC/IEEE 29119-2
 (test süreçleri) ve 29119-3 (test dokümantasyonu) eşlemesiyle üretmeyi hedefler.
 
+**Sürüm:** [v1.0.0](https://github.com/Aoreri/SEN0421/releases/tag/v1.0.0) —
+doğrulanmış imajlar `ghcr.io/aoreri/sen0421/backend:v1.0.0` ve
+`ghcr.io/aoreri/sen0421/frontend:v1.0.0`; test kanıtları, raporlar, manifest ve
+SHA256SUMS Release eklerinde.
+
 > Varsayılan kurulum boş gelir: demo hesapları ve demo verisi yalnızca `DEMO_MODE=1` ile
 > yüklenir (bkz. [Demo modu](#demo-modu)). Demo hesaplarının parolası herkese açıktır; demo modu
 > üretim için uygun değildir.
@@ -241,7 +246,8 @@ kapsam: [Metrik API sözleşmesi](docs/metrics-api.md).
 Sürüm bilgileri, Test Summary Report ekleri ve Docker imaj kimlikleri yayın
 öncesinde doğrulanır; başarılı pakete manifest ve SHA256SUMS eklenir.
 [Doğrulama ve yayın teslim yönergesi](docs/release-verification.md).
-Bu araç etiket veya Release yayımlamaz.
+Bu araç etiket veya Release yayımlamaz. v1.0.0 bu yönergeye uygun olarak
+doğrulanıp yayımlandı: [GitHub Release](https://github.com/Aoreri/SEN0421/releases/tag/v1.0.0).
 
 ## Katkı süreci
 

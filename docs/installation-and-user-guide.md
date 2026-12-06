@@ -230,8 +230,8 @@ The default backend tests use a disposable SQLite database. PostgreSQL-specific 
 - Test Incident Report / Test Log generation is in PR #37 (PLN-39), and Test Summary Report generation is in PR #38 (PLN-30); both are open PRs, not integrated baseline functionality.
 - Read-endpoint authentication/security hardening is in PR #39 (PLN-29).
 - Sprint entity/metrics filter is in PR #34 (PLN-28).
-- Release automation is in PR #40 (PLN-36); no v1.0.0 release is claimed here.
-- Clean-machine installation time, the 200-requirement/1,000-case p95 target, and full target-container PDF rendering still require recorded evidence.
+- Release automation (PLN-36) ran to completion: v1.0.0 is published — [GitHub Release](https://github.com/Aoreri/SEN0421/releases/tag/v1.0.0) plus `ghcr.io/aoreri/sen0421/backend:v1.0.0` and `ghcr.io/aoreri/sen0421/frontend:v1.0.0`.
+- Clean-machine installation time (64 s), the 200-requirement/1,000-case p95 target (33.8 ms), and target-container PDF rendering are recorded with evidence in `pln35-quality-measurements.md`, `nfr-req-measurements.md` and `final-deliverable-report.md`.
 - R1–R8 original wording is listed in `docs/srs.md` §3.7 (from the research report §2).
 
 ## 11. Related documents

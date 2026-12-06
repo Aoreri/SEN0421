@@ -100,7 +100,13 @@ restricted to that tag-only job. No latest tag is moved by this workflow.
 
 If tests, metadata, renderer, build or integrity checks fail, the candidate
 fails and publication cannot run. A dry run is not publication authorization.
-No tag or Release has been created as part of this implementation task.
+No tag or Release was created as part of that implementation task. The actual
+publication followed this guide: v1.0.0 was tagged on the verified main commit
+and released on 6 December 2026 at
+<https://github.com/Aoreri/SEN0421/releases/tag/v1.0.0> with both images on
+GHCR (`ghcr.io/aoreri/sen0421/backend:v1.0.0`,
+`ghcr.io/aoreri/sen0421/frontend:v1.0.0`) and the verified report bytes,
+evidence, manifest and checksums attached as Release assets.
 
 ## Local generation and independent integrity checks
 

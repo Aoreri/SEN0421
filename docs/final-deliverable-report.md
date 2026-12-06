@@ -10,7 +10,7 @@
 
 SDS-06 is a web-based system for requirements traceability, test planning, test execution, defect lifecycle management, release criteria, imports, metrics and test documentation. It consists of a React/TypeScript frontend (Turkish/English), a FastAPI backend, a SQLAlchemy/Alembic persistence layer on PostgreSQL 16, a Docker Compose environment and a GitHub Actions verification and release pipeline.
 
-All planned work items PLN-01 to PLN-40 are merged to `main`. After the 27 November report, the last open requirement FR-REQ-02 was implemented, NFR-REQ-01 and NFR-REQ-02 were measured, PDF rendering was inspected in the backend container, and the v1.0.0 tag was created.
+All planned work items PLN-01 to PLN-40 are merged to `main`. After the 27 November report, the last open requirement FR-REQ-02 was implemented, NFR-REQ-01 and NFR-REQ-02 were measured, PDF rendering was inspected in the backend container, and v1.0.0 was tagged and released (GitHub Release plus GHCR images).
 
 - Live demo: <https://demo.sds06iku-522602a2.sslip.io/>
 - Demo video: <https://www.youtube.com/watch?v=1D5P8kdMSaI>
@@ -76,7 +76,7 @@ Recorded from the integrated application following `demo-video-script.md` and pu
 - [x] Test Incident Report, Test Log, Test Summary Report and Test Plan PDFs generated and inspected in the backend container.
 - [x] FR-REQ-02 implemented and NFR-REQ-01 measured (p95 33.8 ms).
 - [x] NFR-REQ-02 Compose start-up time recorded (64 s).
-- [x] v1.0.0 tag created; the release workflow publishes the GitHub Release and images after the release environment's second-member approval.
+- [x] v1.0.0 released — GitHub Release published with the verified bundle (reports, manifest, SHA256SUMS, evidence; <https://github.com/Aoreri/SEN0421/releases/tag/v1.0.0>) and both images tagged on GHCR (`ghcr.io/aoreri/sen0421/backend:v1.0.0`, `ghcr.io/aoreri/sen0421/frontend:v1.0.0`) after the release owner approved publication in the `release-production` environment.
 - [x] Demo video recorded and published.
 - [x] Original R1–R8 wording inserted from the research report §2 (SRS §3.7, RTM §2, demo data).
 
