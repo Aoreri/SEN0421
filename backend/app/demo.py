@@ -28,18 +28,19 @@ DEMO_HASH = "$2b$12$SprgTF7gPXa1GnXin3t49.S5LO2udixOI8mEKMn/mBKaPlRbh1VnK"
 DEMO_USERS = [("admin", "Admin"), ("testlead", "Test Lead"), ("tester", "Tester"),
               ("developer", "Developer")]
 DEMO_CASES = [
-    ("TC-001", "Kullanıcı girişi başarılı", "R1", "Passed"),
-    ("TC-002", "Hatalı şifre ile giriş reddedilir", "R1", "Passed"),
-    ("TC-003", "Defect oluşturma formu", "R3", "Failed"),
+    ("TC-001", "Test planı oluşturulur ve onaya gönderilir", "R1", "Passed"),
+    ("TC-002", "Onaylı test planının yeni sürümü açılır", "R1", "Passed"),
+    ("TC-003", "Test özet raporu PDF olarak üretilir", "R3", "Failed"),
     ("TC-004", "Defect durum geçişi kuralları", "R4", "Passed"),
-    ("TC-005", "Test özet raporu üretimi", "R6", "Not Run"),
-    ("TC-006", "JUnit sonuç içe aktarımı", "R7", "Blocked"),
+    ("TC-005", "JUnit sonuç içe aktarımı", "R6", "Not Run"),
+    ("TC-006", "Sürüm çıkış kriterleri değerlendirilir", "R7", "Blocked"),
 ]
+# Başlıklar bağlı oldukları R1–R8 gereksinimini anlatır; ID, bağlantı ve durumlar testlerin dayanağıdır.
 # main.require_verification_passed, defect #3 / TC-005 için belgelenmiş bir istisna içerir.
 DEMO_DEFECTS = [
-    (1, "Defect formu boş başlığı kabul ediyor", "High", "Open", "TC-003"),
+    (1, "Test özet raporu PDF'inde Türkçe karakterler bozuk", "High", "Open", "TC-003"),
     (2, "Dashboard grafiği yavaş yükleniyor", "Medium", "In Progress", None),
-    (3, "PDF raporunda Türkçe karakter sorunu", "Low", "Resolved", "TC-005"),
+    (3, "JUnit içe aktarımında eşleşmeyen testler listelenmiyor", "Low", "Resolved", "TC-005"),
 ]
 
 
